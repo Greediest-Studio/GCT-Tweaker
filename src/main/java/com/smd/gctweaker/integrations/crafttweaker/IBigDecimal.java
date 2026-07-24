@@ -40,8 +40,8 @@ public class IBigDecimal {
     }
 
     @ZenMethod
-    public static String toString(IBigDecimal aaa) {
-        return aaa.value;
+    public String toString() {
+        return this.value;
     }
 
     @ZenOperator(OperatorType.ADD)

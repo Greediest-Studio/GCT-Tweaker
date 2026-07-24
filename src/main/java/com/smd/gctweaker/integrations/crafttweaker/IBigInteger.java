@@ -39,8 +39,8 @@ public class IBigInteger {
     }
 
     @ZenMethod
-    public static String toString(IBigInteger aaa) {
-        return aaa.value;
+    public String toString() {
+        return this.value;
     }
 
     @ZenOperator(OperatorType.ADD)
