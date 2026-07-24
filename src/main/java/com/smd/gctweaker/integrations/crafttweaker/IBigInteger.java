@@ -12,7 +12,7 @@ import java.util.Objects;
 @ZenRegister
 @ZenClass("mods.gctweaker.IBigInteger")
 public class IBigInteger {
-    private String value;
+    private final String value;
 
     public IBigInteger(String value) {
         this.value = value;

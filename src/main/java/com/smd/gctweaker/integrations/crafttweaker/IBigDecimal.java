@@ -13,7 +13,7 @@ import java.util.Objects;
 @ZenRegister
 @ZenClass("mods.gctweaker.IBigDecimal")
 public class IBigDecimal {
-    private String value;
+    private final String value;
 
     public IBigDecimal(String value) {
         this.value = value;
@@ -44,24 +44,29 @@ public class IBigDecimal {
         return this.value;
     }
 
+    @ZenMethod
+    public String toStringScale0() {
+        return new BigDecimal(this.value).setScale(0,RoundingMode.DOWN).stripTrailingZeros().toPlainString();
+    }
+
     @ZenOperator(OperatorType.ADD)
     public IBigDecimal add(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).add(new BigDecimal(other.value)).toString());
+        return new IBigDecimal(new BigDecimal(this.value).add(new BigDecimal(other.value)).stripTrailingZeros().toPlainString());
     }
 
     @ZenOperator(OperatorType.SUB)
     public IBigDecimal subtract(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).subtract(new BigDecimal(other.value)).toString());
+        return new IBigDecimal(new BigDecimal(this.value).subtract(new BigDecimal(other.value)).stripTrailingZeros().toPlainString());
     }
 
     @ZenOperator(OperatorType.MUL)
     public IBigDecimal multiply(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).multiply(new BigDecimal(other.value)).toString());
+        return new IBigDecimal(new BigDecimal(this.value).multiply(new BigDecimal(other.value)).stripTrailingZeros().toPlainString());
     }
 
     @ZenOperator(OperatorType.DIV)
     public IBigDecimal divide(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).divide(new BigDecimal(other.value), 0, RoundingMode.DOWN).toString());
+        return new IBigDecimal(new BigDecimal(this.value).divide(new BigDecimal(other.value), 0, RoundingMode.DOWN).stripTrailingZeros().toPlainString());
     }
 
     @ZenOperator(OperatorType.EQUALS)
@@ -70,12 +75,17 @@ public class IBigDecimal {
     }
 
     @ZenMethod
+    public IBigDecimal pow(int aaa) {
+        return new IBigDecimal(new BigDecimal(this.value).pow(aaa).stripTrailingZeros().toPlainString());
+    }
+
+    @ZenMethod
     public IBigDecimal max(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).max(new BigDecimal(other.value)).toString());
+        return new IBigDecimal(new BigDecimal(this.value).max(new BigDecimal(other.value)).stripTrailingZeros().toPlainString());
     }
 
     @ZenMethod
     public IBigDecimal min(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).min(new BigDecimal(other.value)).toString());
+        return new IBigDecimal(new BigDecimal(this.value).min(new BigDecimal(other.value)).stripTrailingZeros().toPlainString());
     }
 }
