@@ -13,60 +13,60 @@ import java.util.Objects;
 @ZenRegister
 @ZenClass("mods.gctweaker.IBigDecimal")
 public class IBigDecimal {
-    private final String value;
+    private BigDecimal value;
 
-    public IBigDecimal(String value) {
+    public IBigDecimal(BigDecimal value) {
         this.value = value;
     }
 
     @ZenMethod
     public static IBigDecimal zero() {
-        return new IBigDecimal("0");
+        return new IBigDecimal(BigDecimal.ZERO);
     }
 
     @ZenMethod
     public static IBigDecimal one() {
-        return new IBigDecimal("1");
+        return new IBigDecimal(BigDecimal.ONE);
     }
 
     @ZenMethod
     public static IBigDecimal ten() {
-        return new IBigDecimal("10");
+        return new IBigDecimal(BigDecimal.TEN);
     }
 
     @ZenMethod
     public static IBigDecimal create(String value) {
-        return new IBigDecimal(value);
+        return new IBigDecimal(new BigDecimal(value));
     }
 
     @ZenMethod
     public String toString() {
-        return this.value;
+        return this.value.toString();
     }
 
     @ZenMethod
     public String toStringScale0() {
-        return new BigDecimal(this.value).setScale(0,RoundingMode.DOWN).stripTrailingZeros().toPlainString();
+        return this.value.setScale(0,RoundingMode.DOWN).stripTrailingZeros().toPlainString();
     }
 
     @ZenOperator(OperatorType.ADD)
     public IBigDecimal add(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).add(new BigDecimal(other.value)).stripTrailingZeros().toPlainString());
+        return new IBigDecimal(this.value.add(other.value));
     }
 
     @ZenOperator(OperatorType.SUB)
     public IBigDecimal subtract(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).subtract(new BigDecimal(other.value)).stripTrailingZeros().toPlainString());
+        return new IBigDecimal(this.value.subtract(other.value));
     }
 
     @ZenOperator(OperatorType.MUL)
     public IBigDecimal multiply(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).multiply(new BigDecimal(other.value)).stripTrailingZeros().toPlainString());
+        return new IBigDecimal(this.value.multiply(other.value));
     }
 
     @ZenOperator(OperatorType.DIV)
     public IBigDecimal divide(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).divide(new BigDecimal(other.value), 0, RoundingMode.DOWN).stripTrailingZeros().toPlainString());
+        return new IBigDecimal(this.value.divide(other.value, 0, RoundingMode.DOWN));
     }
 
     @ZenOperator(OperatorType.EQUALS)
@@ -76,16 +76,16 @@ public class IBigDecimal {
 
     @ZenMethod
     public IBigDecimal pow(int aaa) {
-        return new IBigDecimal(new BigDecimal(this.value).pow(aaa).stripTrailingZeros().toPlainString());
+        return new IBigDecimal(this.value.pow(aaa));
     }
 
     @ZenMethod
     public IBigDecimal max(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).max(new BigDecimal(other.value)).stripTrailingZeros().toPlainString());
+        return new IBigDecimal(this.value.max(other.value));
     }
 
     @ZenMethod
     public IBigDecimal min(IBigDecimal other) {
-        return new IBigDecimal(new BigDecimal(this.value).min(new BigDecimal(other.value)).stripTrailingZeros().toPlainString());
+        return new IBigDecimal(this.value.min(other.value));
     }
 }

@@ -12,55 +12,55 @@ import java.util.Objects;
 @ZenRegister
 @ZenClass("mods.gctweaker.IBigInteger")
 public class IBigInteger {
-    private final String value;
+    private BigInteger value;
 
-    public IBigInteger(String value) {
+    public IBigInteger(BigInteger value) {
         this.value = value;
     }
 
     @ZenMethod
     public static IBigInteger zero() {
-        return new IBigInteger("0");
+        return new IBigInteger(BigInteger.ZERO);
     }
 
     @ZenMethod
     public static IBigInteger one() {
-        return new IBigInteger("1");
+        return new IBigInteger(BigInteger.ONE);
     }
 
     @ZenMethod
     public static IBigInteger ten() {
-        return new IBigInteger("10");
+        return new IBigInteger(BigInteger.TEN);
     }
 
     @ZenMethod
     public static IBigInteger create(String value) {
-        return new IBigInteger(value);
+        return new IBigInteger(new BigInteger(value));
     }
 
     @ZenMethod
     public String toString() {
-        return this.value;
+        return this.value.toString();
     }
 
     @ZenOperator(OperatorType.ADD)
     public IBigInteger add(IBigInteger other) {
-        return new IBigInteger(new BigInteger(this.value).add(new BigInteger(other.value)).toString());
+        return new IBigInteger(this.value.add(other.value));
     }
 
     @ZenOperator(OperatorType.SUB)
     public IBigInteger subtract(IBigInteger other) {
-        return new IBigInteger(new BigInteger(this.value).subtract(new BigInteger(other.value)).toString());
+        return new IBigInteger(this.value.subtract(other.value));
     }
 
     @ZenOperator(OperatorType.MUL)
     public IBigInteger multiply(IBigInteger other) {
-        return new IBigInteger(new BigInteger(this.value).multiply(new BigInteger(other.value)).toString());
+        return new IBigInteger(this.value.multiply(other.value));
     }
 
     @ZenOperator(OperatorType.DIV)
     public IBigInteger divide(IBigInteger other) {
-        return new IBigInteger(new BigInteger(this.value).divide(new BigInteger(other.value)).toString());
+        return new IBigInteger(this.value.divide(other.value));
     }
 
     @ZenOperator(OperatorType.EQUALS)
@@ -70,16 +70,16 @@ public class IBigInteger {
 
     @ZenMethod
     public IBigInteger pow(int aaa) {
-        return new IBigInteger(new BigInteger(this.value).pow(aaa).toString());
+        return new IBigInteger(this.value.pow(aaa));
     }
 
     @ZenMethod
     public IBigInteger max(IBigInteger other) {
-        return new IBigInteger(new BigInteger(this.value).max(new BigInteger(other.value)).toString());
+        return new IBigInteger(this.value.max(other.value));
     }
 
     @ZenMethod
     public IBigInteger min(IBigInteger other) {
-        return new IBigInteger(new BigInteger(this.value).min(new BigInteger(other.value)).toString());
+        return new IBigInteger(this.value.min(other.value));
     }
 }
